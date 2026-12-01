@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4 Practice Test</title>
+<title>Chapter 4 Practice Tests</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -32,6 +32,7 @@ header h1{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive; font-weig
 header p{margin:.25rem 0; max-width:38rem}
 .how{color:var(--muted); font-size:.95rem}
 .modes{display:flex;margin:1rem 0 0}
+.tsel{margin-top:1.1rem}
 .modes button{flex:1 1 0;min-height:46px;font:inherit;font-size:.95rem;font-weight:700;border:1.5px solid var(--pen);background:var(--card);color:var(--pen);padding:.4rem;cursor:pointer}
 .modes button+button{border-left:0}
 .modes button:first-child{border-radius:8px 0 0 8px}.modes button:last-child{border-radius:0 8px 8px 0}
@@ -92,12 +93,13 @@ body.showkey .focus{display:block}
 <body>
 <div class="wrap">
 <header>
-  <h1>Chapter 4 practice test</h1>
+  <h1 id="title">Chapter 4 practice test 1</h1>
   <p>Inequalities. Same kinds of questions as the Chapter 4 test review, with new numbers and a few extra “why” questions. Do it on paper first, then switch to the answer key to check.</p>
   <p class="how">Tip: when you check, don't just look at the final answer. Read the “why” too.</p>
 </header>
 <div class="nameline" aria-hidden="true"><span>Name</span><span>Hour</span><span>Score &nbsp;&nbsp;&nbsp; / <span id="total"></span></span></div>
-<div class="modes" role="group" aria-label="View"><button type="button" data-v="test" aria-pressed="true">Practice test</button><button type="button" data-v="key" aria-pressed="false">Answer key</button></div>
+<div class="modes tsel" id="tsel" role="group" aria-label="Which test"><button type="button" data-t="1">Test 1</button><button type="button" data-t="2">Test 2</button><button type="button" data-t="3">Test 3</button></div>
+<div class="modes" id="vsel" role="group" aria-label="View"><button type="button" data-v="test" aria-pressed="true">Practice test</button><button type="button" data-v="key" aria-pressed="false">Answer key</button></div>
 <div class="tools"><button type="button" id="print">Print this view</button></div>
 <main id="main"></main>
 <section class="focus" id="focus"></section>
@@ -128,7 +130,7 @@ const PARTS=[
  {id:"word",t:"Word problems",s:"Builds on test review questions 7, 17, 18",focus:"Writing the model, then deciding what the answer means (minimum, maximum, whole numbers)"}
 ];
 
-const Q=[
+const T1=[
 // ---- words
 {p:"words",k:"Write the inequality",q:`A number <i>n</i> is less than −6.`,sp:"",
  a:`n &lt; −6`,w:`“Less than” gives &lt; with no equal sign, because n can't be −6 itself.`},
@@ -207,28 +209,196 @@ const Q=[
  watch:`Read the last sentence of a word problem before you answer. “Minimum” and “maximum” ask for <b>one</b> number. “Two numbers that satisfy” asks for any two.`}
 ];
 
+const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+// ================= TEST 2 =================
+const T2=[
+// ---- words
+{p:"words",k:"Write the inequality",q:`A number <i>m</i> is greater than or equal to −2.`,
+ a:`m ≥ −2`,w:`“Greater than <b>or equal to</b>” is ≥. Use plain &gt; only when equal is not allowed.`},
+{p:"words",k:"Write the inequality",q:`The sum of a number <i>x</i> and 9 is more than 15.`,
+ a:`x + 9 &gt; 15`,w:`“Sum” means add. “More than” has no “or equal,” so it's &gt;, not ≥.`},
+{p:"words",k:"Write the inequality",q:`A number <i>y</i> divided by 6 is at most −4.`,
+ a:`${FR('y',6)} ≤ −4`,w:`“Divided by” gives a fraction with y on top. “At most” means −4 or smaller, so ≤.`,
+ watch:`“At most” and “at least” point opposite ways. At <b>most</b> = the biggest it can be = ≤.`},
+{p:"words",k:"Circle all that apply",q:`Which phrases mean &lt; ?<ul class="opts"><li>fewer than &nbsp;·&nbsp; at least &nbsp;·&nbsp; less than</li><li>no less than &nbsp;·&nbsp; below &nbsp;·&nbsp; greater than</li></ul>`,
+ a:`fewer than, less than, below`,w:`&lt; means smaller, and the number itself is <b>not</b> allowed. “No less than” and “at least” mean ≥ (the number is allowed).`},
+// ---- graph
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph.`,g:{min:-3,max:5,at:1,closed:false,dir:'left'},
+ a:`x &lt; 1`,w:`The open dot means 1 is <b>not</b> included (&lt;). The arrow points left, toward smaller numbers.`},
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph, and say why the dot is open.`,g:{min:-5,max:3,at:-2,closed:false,dir:'right'},
+ a:`x &gt; −2`,w:`The dot is open because −2 is <b>not</b> a solution (−2 is not greater than −2). The arrow points right, toward bigger numbers.`},
+{p:"graph",k:"Graph it",q:`Graph the inequality <i>x</i> &lt; 3.`,g:{min:-2,max:6},ga:{min:-2,max:6,at:3,closed:false,dir:'left'},
+ a:`Open dot at 3, arrow to the left`,w:`&lt; doesn't include 3, so the dot is open. “Less” means the numbers to the left.`},
+{p:"graph",k:"Find the mistake",q:`A student graphed <i>x</i> ≥ −1 like this. Find <b>two</b> things wrong.`,g:{min:-5,max:3,at:-1,closed:false,dir:'left'},gbad:true,ga:{min:-5,max:3,at:-1,closed:true,dir:'right'},
+ a:`Dot should be closed, and the arrow should point right`,
+ w:`1) ≥ includes −1, so the dot must be filled in. 2) x ≥ −1 means numbers bigger than −1, which are to the right. The student drew the graph for x &lt; −1.`,
+ watch:`Quick check: pick a number on the shaded side (like −4) and put it in the inequality. If it doesn't work, the arrow is on the wrong side.`},
+// ---- sol
+{p:"sol",k:"Write it the other way",q:`Rewrite each with <i>x</i> on the left and keep the same meaning:<br>a. 3 &lt; x &nbsp;&nbsp;&nbsp; b. 8 ≥ x`,
+ a:`a. x &gt; 3 &nbsp;&nbsp; b. x ≤ 8`,
+ w:`The symbol “opens toward” the bigger number. 3 &lt; x says x is bigger, so x &gt; 3. 8 ≥ x says 8 is bigger or equal, so x ≤ 8.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>x</i> = 4 a solution of 3<i>x</i> − 5 ≥ 7? Show your work.`,
+ a:`Yes: 3(4) − 5 = 7, and 7 ≥ 7 is true`,w:`Substitute 4 for x: 12 − 5 = 7. Then 7 ≥ 7 is true because ≥ allows equal.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>y</i> = −3 a solution of 10 &gt; 2<i>y</i> + 9? Show your work.`,
+ a:`Yes: 2(−3) + 9 = 3, and 10 &gt; 3 is true`,w:`2(−3) = −6, and −6 + 9 = 3. Then ask: is 10 greater than 3? Yes.`,
+ watch:`A negative number can still be a solution. Don't decide from the sign, always substitute and check.`},
+{p:"sol",k:"Explain",q:`Why is −5 a solution of <i>x</i> ≥ −5 but <b>not</b> a solution of <i>x</i> &gt; −5? What does each graph look like at −5?`,
+ a:`≥ allows equal, &gt; doesn't. ≥ → closed dot, &gt; → open dot`,
+ w:`−5 ≥ −5 is true, but −5 &gt; −5 is false. A closed (filled) dot means the number counts, and an open dot means it doesn't.`},
+{p:"sol",k:"Think it through",q:`Give one number that <b>is</b> a solution of <i>x</i> ≤ −1 and one that is <b>not</b>. Is −1 itself a solution? Prove each by substituting.`,
+ a:`Example: −4 is a solution; 2 is not. Yes, −1 is a solution`,
+ w:`−4 ≤ −1 is true. 2 ≤ −1 is false. −1 ≤ −1 is true, so −1 counts (≤ allows equal).`},
+// ---- solve
+{p:"solve",k:"Solve",q:`Solve: &nbsp;5 ≥ <i>x</i> + 9`,
+ a:`−4 ≥ x &nbsp;(same as x ≤ −4)`,w:`Subtract 9 from both sides: −4 ≥ x. Read it as “x is less than or equal to −4.” No flip is needed because you only subtracted.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;${FR('x','−4')} ≤ 6`,
+ a:`x ≥ −24`,w:`Multiply both sides by −4, and <b>flip the symbol</b>: 6 × (−4) = −24, so x ≥ −24. Check with x = 0: 0 ÷ (−4) = 0, and 0 ≤ 6 is true.`,
+ watch:`Two things happen when you multiply 6 by −4: the number becomes −24 and the symbol flips. Doing only one of them gives a wrong answer.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;${FR('x','−2')} &gt; −9`,
+ a:`x &lt; 18`,w:`Multiply both sides by −2: −9 × (−2) = +18, and flip &gt; to &lt;. Check with x = 10: 10 ÷ (−2) = −5, and −5 &gt; −9 is true.`,
+ watch:`Negative times negative is positive. The right side becomes +18, not −18.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;−5<i>x</i> ≤ 35`,
+ a:`x ≥ −7`,w:`Divide both sides by −5 and flip: x ≥ −7. Check with x = 0: −5(0) = 0, and 0 ≤ 35 is true.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;3<i>x</i> − 8 ≥ −17`,
+ a:`x ≥ −3`,w:`Add 8: 3x ≥ −9. Divide by <b>positive</b> 3: x ≥ −3. No flip here, because 3 is positive.`},
+{p:"solve",k:"Challenge",q:`Solve: &nbsp;−3(<i>x</i> − 2) &gt; 15`,
+ a:`x &lt; −3`,w:`Divide both sides by −3 and flip: x − 2 &lt; −5. Then add 2: x &lt; −3. (Or distribute first: −3x + 6 &gt; 15, then −3x &gt; 9, then x &lt; −3.) Check with x = −4: −3(−6) = 18, and 18 &gt; 15 is true.`},
+{p:"solve",k:"Explain why",q:`Start with the true statement −4 &lt; 1. Multiply both sides by −2. Write the two new numbers. Is “new left &lt; new right” still true? What does that tell you about the symbol?`,
+ a:`8 and −2. 8 &gt; −2, so the symbol must flip`,
+ w:`Multiplying by a negative moves numbers to the opposite side of zero, so their order reverses. 8 is to the right of −2, so 8 &gt; −2. That's why you flip the symbol when you multiply or divide by a negative.`},
+{p:"solve",k:"Find the mistake",q:`A student solved ${FR('x','−3')} ≥ 2 and got <i>x</i> ≥ −6. Test <i>x</i> = 0 in the <b>original</b> inequality. Is 0 a solution? Is 0 in the student's answer? What does that tell you?`,
+ a:`0 does not work in the original, but 0 ≥ −6 is true, so the student is wrong. Correct: x ≤ −6`,
+ w:`0 ÷ (−3) = 0, and 0 ≥ 2 is false, so 0 is not a solution. But 0 ≥ −6 is true, so the student's answer includes a number that doesn't work. They forgot to flip when multiplying by −3.`,
+ watch:`Plugging in a test number is the fastest way to catch a sign or flip mistake on a test.`},
+// ---- word
+{p:"word",k:"What does x represent?",q:`A school bus holds at most 40 students. Twenty-six students are on board. The inequality 26 + <i>x</i> ≤ 40 models the situation. What does <i>x</i> represent?${MC('x = number of students on the bus right now','x = number of seats on the bus','x = number of additional students that can still get on','x = number of buses at the school')}`,
+ a:`C`,w:`Twenty-six students are already on. The extra students are the unknown x. Together they can't be more than 40, so 26 + x ≤ 40.`},
+{p:"word",k:"Write, solve, interpret",q:`You have $35 to spend at an arcade. Each game costs $3. Write and solve an inequality for the number of games <i>g</i> you can play. Then give two numbers that satisfy it. What is the <b>greatest whole number</b> of games you can play?`,sp:"big",
+ a:`3g ≤ 35, g ≤ 11.67… Examples: 0 and 6. Greatest: 11 games`,
+ w:`3g ≤ 35 → g ≤ 11.67… You can't play part of a game, so the greatest whole number is 11. Check: 11 games cost $33 (OK), 12 games cost $36 (too much).`,
+ watch:`For a <b>maximum</b>, round <b>down</b>. Rounding up would put you over budget.`},
+{p:"word",k:"Write, solve, interpret",q:`Priya wants to raise at least $120 for the animal shelter. She already has $45 and sells candles for $9 each. Write and solve an inequality for the number of candles <i>c</i>. Then give the <b>minimum</b> number of candles she must sell.`,sp:"big",
+ a:`45 + 9c ≥ 120, c ≥ 8.33… Minimum: 9 candles`,
+ w:`45 + 9c ≥ 120 → 9c ≥ 75 → c ≥ 8.33… She can't sell part of a candle, so the smallest whole number that works is 9. Check: 8 candles gives $117 (not enough), 9 candles gives $126 (enough).`,
+ watch:`For a <b>minimum</b>, round <b>up</b>. Rounding 8.33 down to 8 would leave her short.`},
+{p:"word",k:"Write, solve, interpret",q:`A truck can carry at most 2,000 pounds. The driver and equipment weigh 350 pounds, and each crate weighs 60 pounds. Write and solve an inequality for the number of crates <i>c</i>. What is the <b>greatest</b> number of crates the truck can carry?`,sp:"big",
+ a:`350 + 60c ≤ 2000, c ≤ 27.5. Greatest: 27 crates`,
+ w:`350 + 60c ≤ 2000 → 60c ≤ 1650 → c ≤ 27.5. For a <b>maximum</b>, round <b>down</b>: 27. Check: 27 crates = 350 + 1620 = 1970 (OK), 28 crates = 2030 (too heavy).`},
+{p:"word",k:"Find the mistake",q:`Marcus needs at least 85 points in a game show. He already has 25 points, and each correct answer is worth 5 points. He wrote 25 + 5<i>a</i> ≥ 85 and solved to get <i>a</i> ≥ 12. The question asks for the <b>minimum</b> number of correct answers. Marcus wrote: “<i>a</i> ≥ 12.” Why doesn't that answer the question? What should he write?`,sp:"big",
+ a:`That is an inequality (all the solutions). The minimum is one number: 12 correct answers`,
+ w:`a ≥ 12 describes <b>every</b> number that works, but the question wants the <b>smallest</b> one, a single number: 12. Check: 12 correct answers = 25 + 60 = 85 (exactly enough). 11 correct answers = 80 (not enough).`,
+ watch:`Read the last sentence of a word problem before you answer. “Minimum” and “maximum” ask for <b>one</b> number. “Two numbers that satisfy” asks for any two.`}
+];
+
+// ================= TEST 3 =================
+const T3=[
+// ---- words
+{p:"words",k:"Write the inequality",q:`A number <i>k</i> is no less than 7.`,
+ a:`k ≥ 7`,w:`“No less than” means 7 or more, so ≥. The number can equal 7.`},
+{p:"words",k:"Write the inequality",q:`Five times a number <i>x</i> is fewer than −30.`,
+ a:`5x &lt; −30`,w:`“Times” means multiply. “Fewer than” gives &lt; with no equal sign.`},
+{p:"words",k:"Write the inequality",q:`A number <i>n</i> increased by 12 is at least 3.`,
+ a:`n + 12 ≥ 3`,w:`“Increased by” means add. “At least” means 3 or more, so ≥.`,
+ watch:`Write the number and the operation in the order the words give them: “n increased by 12” is n + 12.`},
+{p:"words",k:"Circle all that apply",q:`Which phrases mean ≥ ?<ul class="opts"><li>at least &nbsp;·&nbsp; at most &nbsp;·&nbsp; greater than</li><li>no less than &nbsp;·&nbsp; a minimum of &nbsp;·&nbsp; fewer than</li></ul>`,
+ a:`at least, no less than, a minimum of`,w:`≥ means “greater than or equal to.” Each of those phrases names the smallest value allowed, and that smallest value is allowed to equal the number. “Greater than” is &gt; (the number itself is not allowed).`},
+// ---- graph
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph.`,g:{min:-6,max:2,at:-3,closed:true,dir:'right'},
+ a:`x ≥ −3`,w:`The closed dot means −3 is included (≥). The arrow points right toward bigger numbers, so x is −3 or more.`},
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph, and explain how the arrow tells you which symbol to use.`,g:{min:1,max:9,at:5,closed:false,dir:'left'},
+ a:`x &lt; 5`,w:`The open dot means 5 is <b>not</b> included. The arrow points left, toward smaller numbers, so the symbol is &lt;.`},
+{p:"graph",k:"Graph it",q:`Graph the inequality <i>x</i> ≤ 0.`,g:{min:-4,max:4},ga:{min:-4,max:4,at:0,closed:true,dir:'left'},
+ a:`Closed dot at 0, arrow to the left`,w:`≤ includes 0, so the dot is filled in. “Less” means the numbers to the left.`},
+{p:"graph",k:"Find the mistake",q:`A student graphed <i>x</i> &gt; 2 like this. Find <b>two</b> things wrong.`,g:{min:-2,max:6,at:2,closed:true,dir:'left'},gbad:true,ga:{min:-2,max:6,at:2,closed:false,dir:'right'},
+ a:`Dot should be open, and the arrow should point right`,
+ w:`1) &gt; doesn't include 2, so the dot must be open. 2) x &gt; 2 means numbers bigger than 2, which are to the right. The student drew the graph for x ≤ 2.`,
+ watch:`Quick check: pick a number on the shaded side (like −1) and put it in the inequality. If it doesn't work, the arrow is on the wrong side.`},
+// ---- sol
+{p:"sol",k:"Write it the other way",q:`Rewrite each with <i>x</i> on the left and keep the same meaning:<br>a. −7 &lt; x &nbsp;&nbsp;&nbsp; b. 0 ≥ x`,
+ a:`a. x &gt; −7 &nbsp;&nbsp; b. x ≤ 0`,
+ w:`The symbol “opens toward” the bigger number. −7 &lt; x says x is bigger, so x &gt; −7. 0 ≥ x says 0 is bigger or equal, so x ≤ 0.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>x</i> = −2 a solution of 4 − <i>x</i> ≤ 6? Show your work.`,
+ a:`Yes: 4 − (−2) = 6, and 6 ≤ 6 is true`,w:`Subtracting −2 is the same as adding 2: 4 − (−2) = 6. Then 6 ≤ 6 is true because ≤ allows equal.`,
+ watch:`Put the negative number in parentheses when you substitute: 4 − (−2), not 4 − −2.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>y</i> = 3 a solution of −2<i>y</i> + 1 &gt; −4? Show your work.`,
+ a:`No: −2(3) + 1 = −5, and −5 &gt; −4 is false`,w:`−2(3) = −6, and −6 + 1 = −5. Then ask: is −5 greater than −4? No, −5 is to the left of −4.`},
+{p:"sol",k:"Find the mistake",q:`A student says 5 is <b>not</b> a solution of <i>x</i> ≤ 5, “because x has to be less than 5.” What's wrong? How does this change the dot on the graph?`,
+ a:`≤ means less than <b>or equal to</b>, so 5 is a solution. The dot is closed`,
+ w:`5 ≤ 5 is true. The student read ≤ as &lt;. The “or equal to” part is what the bottom line of the symbol stands for, and it's why the dot is filled in.`},
+{p:"sol",k:"Think it through",q:`Give two numbers that <b>are</b> solutions of <i>x</i> &lt; −2 and one that is <b>not</b>. Is −2 a solution? Prove each by substituting.`,
+ a:`Examples: −3 and −10 are solutions; 0 is not. No, −2 is not a solution`,
+ w:`−3 &lt; −2 and −10 &lt; −2 are true. 0 &lt; −2 is false. −2 &lt; −2 is false, so −2 does not count (&lt; doesn't allow equal).`},
+// ---- solve
+{p:"solve",k:"Solve",q:`Solve: &nbsp;−2 &gt; <i>x</i> − 5`,
+ a:`3 &gt; x &nbsp;(same as x &lt; 3)`,w:`Add 5 to both sides: 3 &gt; x. Read it as “x is less than 3.” No flip is needed because you only added.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;${FR('x','−6')} &lt; 3`,
+ a:`x &gt; −18`,w:`Multiply both sides by −6, and <b>flip the symbol</b>: 3 × (−6) = −18, so x &gt; −18. Check with x = 0: 0 ÷ (−6) = 0, and 0 &lt; 3 is true.`,
+ watch:`Two things happen when you multiply 3 by −6: the number becomes −18 and the symbol flips. Doing only one of them gives a wrong answer.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;${FR('x','−8')} ≥ −2`,
+ a:`x ≤ 16`,w:`Multiply both sides by −8: −2 × (−8) = +16, and flip ≥ to ≤. Check with x = 8: 8 ÷ (−8) = −1, and −1 ≥ −2 is true.`,
+ watch:`Negative times negative is positive. The right side becomes +16, not −16.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;−4<i>x</i> &lt; −28`,
+ a:`x &gt; 7`,w:`Divide both sides by −4 and flip: x &gt; 7. Check with x = 10: −4(10) = −40, and −40 &lt; −28 is true.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;2<i>x</i> + 9 ≤ −5`,
+ a:`x ≤ −7`,w:`Subtract 9: 2x ≤ −14. Divide by <b>positive</b> 2: x ≤ −7. No flip here, because 2 is positive.`},
+{p:"solve",k:"Challenge",q:`Solve: &nbsp;−4(<i>x</i> + 1) ≥ 12`,
+ a:`x ≤ −4`,w:`Divide both sides by −4 and flip: x + 1 ≤ −3. Then subtract 1: x ≤ −4. (Or distribute first: −4x − 4 ≥ 12, then −4x ≥ 16, then x ≤ −4.) Check with x = −5: −4(−4) = 16, and 16 ≥ 12 is true.`},
+{p:"solve",k:"Explain why",q:`Start with the true statement 6 &gt; 2. Divide both sides by −2. Write the two new numbers. Is “new left &gt; new right” still true? What does that tell you about the symbol?`,
+ a:`−3 and −1. −3 &lt; −1, so the symbol must flip`,
+ w:`Dividing by a negative moves numbers to the opposite side of zero, so their order reverses. −3 is to the left of −1, so −3 &lt; −1. That's why you flip the symbol when you multiply or divide by a negative.`},
+{p:"solve",k:"Find the mistake",q:`A student solved −6<i>x</i> &gt; 24 and got <i>x</i> &gt; −4. Test <i>x</i> = 0 in the <b>original</b> inequality. Is 0 a solution? Is 0 in the student's answer? What does that tell you?`,
+ a:`0 does not work in the original, but 0 &gt; −4 is true, so the student is wrong. Correct: x &lt; −4`,
+ w:`−6(0) = 0, and 0 &gt; 24 is false, so 0 is not a solution. But 0 &gt; −4 is true, so the student's answer includes a number that doesn't work. They forgot to flip when dividing by −6. Check the correct answer with x = −5: −6(−5) = 30, and 30 &gt; 24 is true.`,
+ watch:`Plugging in a test number is the fastest way to catch a sign or flip mistake on a test.`},
+// ---- word
+{p:"word",k:"What does x represent?",q:`A backpack can hold at most 20 pounds. The books inside already weigh 11 pounds. The inequality 11 + <i>x</i> ≤ 20 models the situation. What does <i>x</i> represent?${MC('x = additional weight that can still be added to the backpack','x = weight of the empty backpack','x = weight of the books that were taken out','x = number of backpacks in the hallway')}`,
+ a:`A`,w:`Eleven pounds are already in. The extra weight is the unknown x. Together they can't be more than 20, so 11 + x ≤ 20.`},
+{p:"word",k:"Write, solve, interpret",q:`A taxi charges $2 to start plus $3 for each mile. You have $25. Write and solve an inequality for the number of miles <i>m</i> you can ride. What is the <b>greatest whole number</b> of miles?`,sp:"big",
+ a:`2 + 3m ≤ 25, m ≤ 7.67… Greatest: 7 miles`,
+ w:`2 + 3m ≤ 25 → 3m ≤ 23 → m ≤ 7.67… Round <b>down</b> for a maximum: 7. Check: 7 miles cost 2 + 21 = $23 (OK), 8 miles cost 2 + 24 = $26 (too much).`},
+{p:"word",k:"Write, solve, interpret",q:`Taylor needs at least 150 points to earn a badge. She has 38 points, and each level she finishes gives 14 points. Write and solve an inequality for the number of levels <i>L</i>. Then give the <b>minimum</b> number of levels. Is 7 levels enough?`,sp:"big",
+ a:`38 + 14L ≥ 150, L ≥ 8. Minimum: 8 levels. 7 is not enough`,
+ w:`38 + 14L ≥ 150 → 14L ≥ 112 → L ≥ 8. This one comes out even, so no rounding. Check: 8 levels = 38 + 112 = 150 (exactly enough). 7 levels = 38 + 98 = 136 (not enough).`},
+{p:"word",k:"Write, solve, interpret",q:`A suitcase can weigh at most 50 pounds. It weighs 14 pounds when empty, and each book you pack weighs 5 pounds. Write and solve an inequality for the number of books <i>b</i>. What is the <b>greatest</b> number of books you can pack?`,sp:"big",
+ a:`14 + 5b ≤ 50, b ≤ 7.2. Greatest: 7 books`,
+ w:`14 + 5b ≤ 50 → 5b ≤ 36 → b ≤ 7.2. For a <b>maximum</b>, round <b>down</b>: 7. Check: 7 books = 14 + 35 = 49 (OK), 8 books = 54 (too heavy).`},
+{p:"word",k:"Find the mistake",q:`Ava needs at least 50 points. She has 12 points, and each task is worth 4 points. She wrote 12 + 4<i>w</i> ≥ 50 and solved to get <i>w</i> ≥ 9.5. The question asks for the <b>minimum</b> number of tasks. Ava rounded down and wrote 9. What's wrong? What should she write?`,sp:"big",
+ a:`9 tasks is not enough. The minimum is 10 tasks`,
+ w:`Test her answer: 9 tasks = 12 + 36 = 48, which is less than 50. For a <b>minimum</b>, round <b>up</b>: 10 tasks = 12 + 40 = 52 (enough).`,
+ watch:`Always check your final whole number in the original inequality. Rounding the wrong way is an easy mistake and a quick check catches it.`}
+];
+
+const TESTS={1:T1,2:T2,3:T3};
+let cur=1,Q=T1;
 const main=document.getElementById('main');
-let n=0,html='';
-PARTS.forEach(P=>{
-  html+=`<section><h2>${P.t}</h2><p class="skill">${P.s}</p>`;
-  Q.filter(x=>x.p===P.id).forEach(x=>{
-    n++;x.n=n;
-    html+=`<div class="q"><div class="qhead"><span class="num">${n}.</span><div class="qtext"><span class="kind">${x.k}</span>${x.q}${x.g?nl(x.g).replace('class="nl','class="nl'+(x.gbad?' bad':'')):''}</div></div>`;
-    html+=`<div class="space${x.sp==='big'?' big':''}">Work space</div>`;
-    html+=`<div class="key"><p class="hand">${x.a}</p>${x.ga?`<div class="glabel">Correct graph:</div>${nl(x.ga)}`:''}<p class="why">${x.w}</p>${x.watch?`<p class="watch"><b>Watch out:</b> ${x.watch}</p>`:''}</div></div>`;
+function render(t){
+  cur=t;Q=TESTS[t];let n=0,html='';
+  PARTS.forEach(P=>{
+    html+=`<section><h2>${P.t}</h2><p class="skill">${P.s}</p>`;
+    Q.filter(x=>x.p===P.id).forEach(x=>{
+      n++;x.n=n;
+      html+=`<div class="q"><div class="qhead"><span class="num">${n}.</span><div class="qtext"><span class="kind">${x.k}</span>${x.q}${x.g?nl(x.g).replace('class="nl','class="nl'+(x.gbad?' bad':'')):''}</div></div>`;
+      html+=`<div class="space${x.sp==='big'?' big':''}">Work space</div>`;
+      html+=`<div class="key"><p class="hand">${x.a}</p>${x.ga?`<div class="glabel">Correct graph:</div>${nl(x.ga)}`:''}<p class="why">${x.w}</p>${x.watch?`<p class="watch"><b>Watch out:</b> ${x.watch}</p>`:''}</div></div>`;
+    });
+    html+=`</section>`;
   });
-  html+=`</section>`;
-});
-main.innerHTML=html;
-document.getElementById('total').textContent=n;
-// Where-to-focus table
-document.getElementById('focus').innerHTML=`<h2>Where to focus</h2><p>Count your misses in each group. Two or more misses in a group means that skill needs more practice.</p><table><tr><th>Skill</th><th>Questions</th><th>What to practice</th></tr>${
- PARTS.map(P=>{const qs=Q.filter(x=>x.p===P.id).map(x=>x.n);return `<tr><td>${P.t}</td><td>${qs[0]}–${qs[qs.length-1]}</td><td>${P.focus}</td></tr>`}).join('')}</table>`;
-// view switch
-const btns=[...document.querySelectorAll('.modes button')];
-function view(v){document.body.classList.toggle('showkey',v==='key');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));window.scrollTo(0,0)}
-btns.forEach(b=>b.onclick=()=>view(b.dataset.v));
+  main.innerHTML=html;
+  document.getElementById('total').textContent=n;
+  document.getElementById('title').textContent='Chapter 4 practice test '+t;
+  document.title='Chapter 4 Practice Test '+t;
+  document.getElementById('focus').innerHTML=`<h2>Where to focus</h2><p>Count your misses in each group. Two or more misses in a group means that skill needs more practice.</p><table><tr><th>Skill</th><th>Questions</th><th>What to practice</th></tr>${
+   PARTS.map(P=>{const qs=Q.filter(x=>x.p===P.id).map(x=>x.n);return `<tr><td>${P.t}</td><td>${qs[0]}–${qs[qs.length-1]}</td><td>${P.focus}</td></tr>`}).join('')}</table>`;
+  [...document.querySelectorAll('#tsel button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));
+}
+function setTest(t,keep){render(t);if(!keep)window.scrollTo(0,0)}
+const vbtns=[...document.querySelectorAll('#vsel button')];
+function view(v){document.body.classList.toggle('showkey',v==='key');vbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));window.scrollTo(0,0)}
+vbtns.forEach(b=>b.onclick=()=>view(b.dataset.v));
+[...document.querySelectorAll('#tsel button')].forEach(b=>b.onclick=()=>setTest(+b.dataset.t));
 document.getElementById('print').onclick=()=>window.print();
+render(1);
 </script>
 </body>
 </html>
