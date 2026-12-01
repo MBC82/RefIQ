@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFCFA; --grid:#E1EEE4; --ink:#1C2B23; --muted:#56695E;
+  --pen:#1B7A45; --redpen:#C8322B; --ok:#1B7A45; --card:#FFFFFF; --line:#C5DACB;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#122019; --grid:#1A2C22; --ink:#E4F0E8; --muted:#A0B8A9;
+    --pen:#6FD39A; --redpen:#FF8A80; --ok:#6FD39A; --card:#182A20; --line:#2F4A3A;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+.wrap{max-width:44rem; margin:0 auto; padding:1.5rem 1rem 5rem}
+header h1{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive; font-weight:700; color:var(--pen); font-size:clamp(2.6rem,9vw,3.6rem); line-height:1; margin:.5rem 0 .5rem}
+header p{margin:.25rem 0; max-width:38rem}
+.how{color:var(--muted); font-size:.95rem}
+.modes{display:flex;margin:1rem 0 0}
+.modes button{flex:1 1 0;min-height:46px;font:inherit;font-size:.95rem;font-weight:700;border:1.5px solid var(--pen);background:var(--card);color:var(--pen);padding:.4rem;cursor:pointer}
+.modes button+button{border-left:0}
+.modes button:first-child{border-radius:8px 0 0 8px}.modes button:last-child{border-radius:0 8px 8px 0}
+.modes button[aria-pressed="true"]{background:var(--pen);color:var(--paper)}
+.tools{display:flex;justify-content:flex-end;margin:.6rem 0 0}
+.tools button{font:inherit;font-size:.9rem;min-height:40px;padding:.3rem .9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.nameline{display:none;margin:.8rem 0 0;gap:2rem}
+.nameline span{flex:1;border-bottom:1.5px solid var(--ink);padding-bottom:.1rem;font-size:.9rem}
+section{margin:2.2rem 0}
+section h2{font-size:1.3rem;margin:0 0 .2rem;border-bottom:1px solid var(--ink);padding-bottom:.3rem}
+section .skill{color:var(--muted);font-size:.95rem;margin:.3rem 0 1rem}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:1rem 1rem .9rem;margin:0 0 .9rem;break-inside:avoid}
+.qhead{display:flex;gap:.6rem}
+.num{font-weight:700;min-width:1.8rem}
+.qtext{flex:1}
+.kind{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.15rem}
+.opts{margin:.4rem 0 0;padding:0;list-style:none}
+.opts li{margin:.15rem 0}
+.space{height:5.5rem;margin-top:.6rem;border-top:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding-top:.2rem}
+.space.big{height:8rem}
+.key{display:none;margin-top:.75rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+body.showkey .key{display:block}
+body.showkey .space{display:none}
+.hand{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;color:var(--pen);font-size:1.85rem;line-height:1.15;font-weight:700;margin:0 0 .35rem}
+.why{margin:.2rem 0}
+.watch{margin:.6rem 0 0;color:var(--redpen);font-size:.95rem}
+svg.nl{display:block;width:100%;max-width:26rem;height:auto;margin:.55rem 0 .1rem;color:var(--ink)}
+svg.nl .ln{stroke:currentColor;stroke-width:2;fill:none}
+svg.nl .tk{stroke:currentColor;stroke-width:1.5}
+svg.nl text{fill:currentColor;font:12px "Atkinson Hyperlegible",sans-serif;text-anchor:middle}
+svg.nl .ray{stroke:var(--pen);stroke-width:4;fill:none}
+svg.nl .head{fill:var(--pen)}
+svg.nl .dot{stroke:var(--pen);stroke-width:2.5}
+svg.nl .dot.c{fill:var(--pen)} svg.nl .dot.o{fill:var(--card)}
+svg.nl.bad .ray{stroke:var(--redpen)} svg.nl.bad .head{fill:var(--redpen)} svg.nl.bad .dot{stroke:var(--redpen)} svg.nl.bad .dot.c{fill:var(--redpen)}
+.glabel{font-size:.82rem;color:var(--muted)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.85em;margin:0 .08em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .15em}
+.focus{border:2px solid var(--ink);background:var(--card);border-radius:4px;padding:1rem;display:none}
+body.showkey .focus{display:block}
+.focus h2{border:0;margin:0 0 .4rem;padding:0}
+.focus table{border-collapse:collapse;width:100%;font-size:.95rem}
+.focus td,.focus th{border-top:1px solid var(--line);padding:.4rem .4rem;text-align:left;vertical-align:top}
+.focus th{border-top:0;color:var(--muted);font-size:.85rem}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .wrap{padding:0;max-width:none}
+  .modes,.tools,header .how{display:none}
+  .nameline{display:flex}
+  .q{border:0;border-left:0;padding:.2rem 0 .3rem;margin:0 0 .6rem}
+  section{margin:1rem 0}
+  .hand{color:#000}
+  svg.nl .ray,svg.nl .dot{stroke:#000} svg.nl .head,svg.nl .dot.c{fill:#000} svg.nl .dot.o{fill:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Chapter 4 practice test</h1>
+  <p>Inequalities. Same kinds of questions as the Chapter 4 test review, with new numbers and a few extra “why” questions. Do it on paper first, then switch to the answer key to check.</p>
+  <p class="how">Tip: when you check, don't just look at the final answer. Read the “why” too.</p>
+</header>
+<div class="nameline" aria-hidden="true"><span>Name</span><span>Hour</span><span>Score &nbsp;&nbsp;&nbsp; / <span id="total"></span></span></div>
+<div class="modes" role="group" aria-label="View"><button type="button" data-v="test" aria-pressed="true">Practice test</button><button type="button" data-v="key" aria-pressed="false">Answer key</button></div>
+<div class="tools"><button type="button" id="print">Print this view</button></div>
+<main id="main"></main>
+<section class="focus" id="focus"></section>
+</div>
+<script>
+// Number line. spec: {min,max,at,closed,dir:'left'|'right'|null,bad}
+function nl(s){
+  const W=360,H=62,pad=22,y=26,step=(W-2*pad)/(s.max-s.min),X=v=>pad+(v-s.min)*step;
+  let o=`<svg class="nl${s.bad?' bad':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Number line">`;
+  o+=`<line class="ln" x1="6" y1="${y}" x2="${W-6}" y2="${y}"/>`;
+  o+=`<polygon points="2,${y} 11,${y-5} 11,${y+5}" fill="currentColor"/><polygon points="${W-2},${y} ${W-11},${y-5} ${W-11},${y+5}" fill="currentColor"/>`;
+  for(let v=s.min;v<=s.max;v++){o+=`<line class="tk" x1="${X(v)}" y1="${y-6}" x2="${X(v)}" y2="${y+6}"/><text x="${X(v)}" y="${y+24}">${v<0?'−'+(-v):v}</text>`}
+  if(s.at!==undefined){
+    const x=X(s.at);
+    if(s.dir){const ex=s.dir==='right'?W-10:10,hx=s.dir==='right'?W-2:2,d=s.dir==='right'?-10:10;
+      o+=`<line class="ray" x1="${x}" y1="${y}" x2="${ex}" y2="${y}"/><polygon class="head" points="${hx},${y} ${hx+d},${y-7} ${hx+d},${y+7}"/>`}
+    o+=`<circle class="dot ${s.closed?'c':'o'}" cx="${x}" cy="${y}" r="6.5"/>`;
+  }
+  return o+`</svg>`;
+}
+const MC=(a,b,c,d)=>`<ul class="opts"><li>A. ${a}</li><li>B. ${b}</li><li>C. ${c}</li><li>D. ${d}</li></ul>`;
+
+const PARTS=[
+ {id:"words",t:"Writing inequalities from words",s:"Builds on test review questions 1–3",focus:"Which phrase means which symbol; “is it allowed to equal?”"},
+ {id:"graph",t:"Inequalities and graphs",s:"Builds on test review questions 4, 9, 10",focus:"Open vs. closed dot, and which way the arrow points"},
+ {id:"sol",t:"Solutions and meaning",s:"Builds on test review questions 5, 6, 8",focus:"Substituting carefully; what “solution” and ≤ vs. < really mean"},
+ {id:"solve",t:"Solving inequalities",s:"Builds on test review questions 11–16",focus:"Flipping the symbol when multiplying or dividing by a negative"},
+ {id:"word",t:"Word problems",s:"Builds on test review questions 7, 17, 18",focus:"Writing the model, then deciding what the answer means (minimum, maximum, whole numbers)"}
+];
+
+const Q=[
+// ---- words
+{p:"words",k:"Write the inequality",q:`A number <i>n</i> is less than −6.`,sp:"",
+ a:`n &lt; −6`,w:`“Less than” gives &lt; with no equal sign, because n can't be −6 itself.`},
+{p:"words",k:"Write the inequality",q:`The product of a number <i>x</i> and 4 is at least 20.`,
+ a:`4x ≥ 20`,w:`“At least” means 20 or more, so it's ≥. “Product” means multiply, not add.`},
+{p:"words",k:"Write the inequality",q:`A number <i>y</i> decreased by 9 is no more than −3.`,
+ a:`y − 9 ≤ −3`,w:`“No more than” means it can be −3 or anything smaller, so ≤ (not &lt;).`,
+ watch:`The order of subtraction matters: “y decreased by 9” is y − 9, not 9 − y.`},
+{p:"words",k:"Circle all that apply",q:`Which phrases mean ≤ ?<ul class="opts"><li>at most &nbsp;·&nbsp; at least &nbsp;·&nbsp; fewer than</li><li>no more than &nbsp;·&nbsp; no greater than &nbsp;·&nbsp; more than</li></ul>`,
+ a:`at most, no more than, no greater than`,
+ w:`≤ means “less than or equal to.” Each of those phrases names the biggest value allowed, and that biggest value is allowed to equal the number. “Fewer than” is &lt; (the number itself is not allowed).`},
+// ---- graph
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph.`,g:{min:-4,max:4,at:2,closed:true,dir:'left'},
+ a:`x ≤ 2`,w:`The closed dot means 2 is included (≤). The arrow points left toward smaller numbers, so x is 2 or less.`},
+{p:"graph",k:"Write the inequality for the graph",q:`Write an inequality for the graph, and say why the dot is open.`,g:{min:-6,max:2,at:-3,closed:false,dir:'right'},
+ a:`x &gt; −3`,w:`The dot is open because −3 is <b>not</b> a solution (−3 is not greater than −3). The arrow points right, toward bigger numbers.`},
+{p:"graph",k:"Graph it",q:`Graph the inequality <i>x</i> ≥ −1.`,g:{min:-4,max:4},ga:{min:-4,max:4,at:-1,closed:true,dir:'right'},
+ a:`Closed dot at −1, arrow to the right`,w:`≥ includes −1, so the dot is filled in. “Greater” means the numbers to the right.`},
+{p:"graph",k:"Find the mistake",q:`A student graphed <i>x</i> &lt; 4 like this. Find <b>two</b> things wrong.`,g:{min:0,max:8,at:4,closed:true,dir:'right'},gbad:true,ga:{min:0,max:8,at:4,closed:false,dir:'left'},
+ a:`Dot should be open, and the arrow should point left`,
+ w:`1) &lt; doesn't include 4, so the dot must be open. 2) x &lt; 4 means numbers smaller than 4, which are to the left. The student drew the graph for x ≥ 4.`,
+ watch:`Quick check: pick a number on the shaded side (like 6) and put it in the inequality. If it doesn't work, the arrow is on the wrong side.`},
+// ---- sol
+{p:"sol",k:"Write it the other way",q:`Rewrite each with <i>x</i> on the left and keep the same meaning:<br>a. 5 &gt; x &nbsp;&nbsp;&nbsp; b. −2 ≤ x`,sp:"",
+ a:`a. x &lt; 5 &nbsp;&nbsp; b. x ≥ −2`,
+ w:`The symbol always “opens toward” the bigger number. 5 &gt; x says 5 is bigger, so x is smaller: x &lt; 5. Flip the whole statement around and the symbol turns around with it.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>x</i> = 8 a solution of <i>x</i> − 3 ≥ 5? Show your work.`,
+ a:`Yes: 8 − 3 = 5, and 5 ≥ 5 is true`,w:`Substitute 8 for x and see whether the statement is true. 5 ≥ 5 is true because ≥ allows equal.`},
+{p:"sol",k:"Is it a solution?",q:`Is <i>y</i> = −4 a solution of 6 &lt; 2<i>y</i> + 5? Show your work.`,
+ a:`No: 2(−4) + 5 = −3, and 6 &lt; −3 is false`,w:`2(−4) is −8, and −8 + 5 = −3. Then ask: is 6 less than −3? No, −3 is far to the left of 6.`,
+ watch:`Put the negative number in parentheses when you substitute: 2(−4), not 2−4.`},
+{p:"sol",k:"Explain",q:`Why is 7 a solution of <i>x</i> ≤ 7 but <b>not</b> a solution of <i>x</i> &lt; 7? What does each graph look like at 7?`,
+ a:`≤ allows equal, &lt; doesn't. ≤ → closed dot, &lt; → open dot`,
+ w:`7 ≤ 7 is true, but 7 &lt; 7 is false. The dot shows whether the number itself counts: closed (filled) means it counts, open means it doesn't.`},
+{p:"sol",k:"Think it through",q:`Give one number that <b>is</b> a solution of <i>x</i> &gt; −3 and one that is <b>not</b>. Prove each by substituting.`,
+ a:`Example: 0 is a solution; −5 is not`,
+ w:`0 &gt; −3 is true. −5 &gt; −3 is false (−5 is farther left). Many answers work. Check yours: the solution has to be bigger than −3, and −3 itself is not a solution.`},
+// ---- solve
+{p:"solve",k:"Solve",q:`Solve: &nbsp;−6 &lt; <i>x</i> − 2`,
+ a:`−4 &lt; x &nbsp;(same as x &gt; −4)`,w:`Add 2 to both sides: −4 &lt; x. Read it as “x is greater than −4.” No flip is needed because you only added.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;<span class="fr"><span>x</span><span>−5</span></span> ≥ 4`,
+ a:`x ≤ −20`,w:`Multiply both sides by −5, and <b>flip the symbol</b> because you multiplied by a negative: x ≤ −20. Check with x = −25 (which should work): −25 ÷ (−5) = 5, and 5 ≥ 4 is true.`,
+ watch:`Two things happen when you multiply 4 by −5: the number becomes −20 and the symbol flips. Doing only one of them gives a wrong answer.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;<span class="fr"><span>x</span><span>−3</span></span> &lt; −7`,
+ a:`x &gt; 21`,w:`Multiply both sides by −3: −7 × (−3) = +21, and flip &lt; to &gt;. Check with x = 30: 30 ÷ (−3) = −10, and −10 &lt; −7 is true.`,
+ watch:`Negative times negative is positive. The right side becomes +21, not −21.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;−3<i>x</i> &gt; 18`,
+ a:`x &lt; −6`,w:`Divide both sides by −3 and flip: x &lt; −6. Check with x = −10: −3(−10) = 30, and 30 &gt; 18 is true.`},
+{p:"solve",k:"Solve",q:`Solve: &nbsp;4<i>x</i> + 6 &lt; −10`,
+ a:`x &lt; −4`,w:`Subtract 6: 4x &lt; −16. Divide by <b>positive</b> 4: x &lt; −4. No flip here, because 4 is positive.`},
+{p:"solve",k:"Challenge",q:`Solve: &nbsp;−2(<i>x</i> + 4) ≤ 6`,
+ a:`x ≥ −7`,w:`Divide both sides by −2 and flip: x + 4 ≥ −3. Then subtract 4: x ≥ −7. (Or distribute first: −2x − 8 ≤ 6, then −2x ≤ 14, then x ≥ −7.) Check with x = 0: −2(4) = −8, and −8 ≤ 6 is true.`},
+{p:"solve",k:"Explain why",q:`Start with the true statement 2 &lt; 5. Multiply both sides by −3. Write the two new numbers. Is “new left &lt; new right” still true? What does that tell you about the symbol?`,
+ a:`−6 and −15. −6 &gt; −15, so the symbol must flip`,
+ w:`Multiplying by a negative moves numbers to the opposite side of zero, so their order reverses. −6 is to the right of −15, so −6 &gt; −15. That's why you flip the symbol when you multiply or divide by a negative.`},
+{p:"solve",k:"Find the mistake",q:`A student solved −4<i>x</i> ≤ 20 and got <i>x</i> ≤ −5. Test <i>x</i> = 0 in the <b>original</b> inequality. Is 0 a solution? Is 0 in the student's answer? What does that tell you?`,
+ a:`0 works in the original, but 0 ≤ −5 is false, so the student is wrong. Correct: x ≥ −5`,
+ w:`−4(0) = 0 and 0 ≤ 20 is true, so 0 is a solution. But 0 ≤ −5 is false, so the student's answer leaves out a real solution. They forgot to flip when dividing by −4.`,
+ watch:`Plugging in a test number is the fastest way to catch a sign or flip mistake on a test.`},
+// ---- word
+{p:"word",k:"What does x represent?",q:`A small van can hold 12 people. Seven people are already inside. The inequality 7 + <i>x</i> ≤ 12 models the situation. What does <i>x</i> represent?${MC('x = number of people currently in the van','x = number of additional people that can still get in','x = number of people who got out','x = number of vans in the parking lot')}`,
+ a:`B`,w:`Seven people are already in. The extra people are the unknown x. Together they can't be more than 12, so 7 + x ≤ 12.`},
+{p:"word",k:"Write, solve, interpret",q:`You have a $50 gift card. Each movie rental costs $4. Write and solve an inequality for the number of rentals <i>r</i> you can afford. Then give two numbers that satisfy it. What is the <b>greatest whole number</b> of rentals you can get?`,sp:"big",
+ a:`4r ≤ 50, r ≤ 12.5. Examples: 0 and 5. Greatest: 12 rentals`,
+ w:`4r ≤ 50 → r ≤ 12.5. You can't rent half a movie, so the greatest whole number is 12. Check: 12 rentals cost $48 (OK), 13 cost $52 (too much).`},
+{p:"word",k:"Write, solve, interpret",q:`Jordan wants to earn at least $90 for a bike. He has saved $30 and earns $8 for each lawn he mows. Write and solve an inequality for the number of lawns <i>m</i>. Then give the <b>minimum</b> number of lawns he must mow.`,sp:"big",
+ a:`30 + 8m ≥ 90, m ≥ 7.5. Minimum: 8 lawns`,
+ w:`30 + 8m ≥ 90 → 8m ≥ 60 → m ≥ 7.5. He can't mow half a lawn, so the smallest whole number that works is 8. Check: 7 lawns gives $86 (not enough), 8 lawns gives $94 (enough).`,
+ watch:`For a <b>minimum</b>, round <b>up</b>. Rounding 7.5 down to 7 would leave him short.`},
+{p:"word",k:"Write, solve, interpret",q:`An elevator can carry at most 1,000 pounds. Dana weighs 140 pounds and is carrying boxes that weigh 35 pounds each. Write and solve an inequality for the number of boxes <i>b</i>. What is the <b>greatest</b> number of boxes she can bring on?`,sp:"big",
+ a:`140 + 35b ≤ 1000, b ≤ 24.57… Greatest: 24 boxes`,
+ w:`140 + 35b ≤ 1000 → 35b ≤ 860 → b ≤ 24.57… For a <b>maximum</b>, round <b>down</b>: 24. Check: 24 boxes = 140 + 840 = 980 (OK), 25 boxes = 1015 (too heavy).`},
+{p:"word",k:"Find the mistake",q:`Maria needs to spend at least $45 on a party. She already spent $9 on drinks. Snacks cost $4 each. She wrote 9 + 4<i>s</i> ≥ 45 and solved to get <i>s</i> ≥ 9. The question asks for the <b>minimum</b> number of snacks. Maria wrote: “9, 10, 11, 12, 1000, etc.” Why doesn't that answer the question? What should she write?`,sp:"big",
+ a:`She listed many solutions. The minimum is the smallest one: 9 snacks`,
+ w:`Every number that is 9 or more is a solution, but the question wants the <b>smallest</b> one, a single number: 9. Check: 9 snacks cost 9 + 36 = $45 (exactly enough). 8 snacks cost $41 (not enough).`,
+ watch:`Read the last sentence of a word problem before you answer. “Minimum” and “maximum” ask for <b>one</b> number. “Two numbers that satisfy” asks for any two.`}
+];
+
+const main=document.getElementById('main');
+let n=0,html='';
+PARTS.forEach(P=>{
+  html+=`<section><h2>${P.t}</h2><p class="skill">${P.s}</p>`;
+  Q.filter(x=>x.p===P.id).forEach(x=>{
+    n++;x.n=n;
+    html+=`<div class="q"><div class="qhead"><span class="num">${n}.</span><div class="qtext"><span class="kind">${x.k}</span>${x.q}${x.g?nl(x.g).replace('class="nl','class="nl'+(x.gbad?' bad':'')):''}</div></div>`;
+    html+=`<div class="space${x.sp==='big'?' big':''}">Work space</div>`;
+    html+=`<div class="key"><p class="hand">${x.a}</p>${x.ga?`<div class="glabel">Correct graph:</div>${nl(x.ga)}`:''}<p class="why">${x.w}</p>${x.watch?`<p class="watch"><b>Watch out:</b> ${x.watch}</p>`:''}</div></div>`;
+  });
+  html+=`</section>`;
+});
+main.innerHTML=html;
+document.getElementById('total').textContent=n;
+// Where-to-focus table
+document.getElementById('focus').innerHTML=`<h2>Where to focus</h2><p>Count your misses in each group. Two or more misses in a group means that skill needs more practice.</p><table><tr><th>Skill</th><th>Questions</th><th>What to practice</th></tr>${
+ PARTS.map(P=>{const qs=Q.filter(x=>x.p===P.id).map(x=>x.n);return `<tr><td>${P.t}</td><td>${qs[0]}–${qs[qs.length-1]}</td><td>${P.focus}</td></tr>`}).join('')}</table>`;
+// view switch
+const btns=[...document.querySelectorAll('.modes button')];
+function view(v){document.body.classList.toggle('showkey',v==='key');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));window.scrollTo(0,0)}
+btns.forEach(b=>b.onclick=()=>view(b.dataset.v));
+document.getElementById('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
